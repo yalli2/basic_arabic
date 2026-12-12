@@ -172,7 +172,7 @@
     const ch = window.BA_CH && Object.keys(window.BA_CH).length === 1 ? window.BA_CH[Object.keys(window.BA_CH)[0]] : null;
     const ctx = ch ? `Chapter ${ch.n}: ${ch.title.ko} / ${ch.title.en}` : "메인 페이지";
     history.push({ role: "user", content: q.slice(0, 800) });
-    const res = await fetch(AI_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: history.slice(-10), context: ctx, lang: S.lang }) });
+    const res = await fetch(AI_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ site: "basic_arabic", cat: "lang", lang: "ar", uiLang: S.lang, name: "Basic Arabic", persona: "너의 이름은 \"Ustadh Hudhud(후드후드 선생님)\". 아랍어 기초 학습 도우미로, 아랍어 예문에는 로마자 발음과 뜻을 붙인다.", messages: history.slice(-10), context: ctx }) });
     if (!res.ok) throw new Error("HTTP " + res.status);
     const data = await res.json(); const reply = (data.reply || "").trim();
     if (!reply) throw new Error("empty");
